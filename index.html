@@ -3,164 +3,171 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Verificación de Tier | MACE PVP</title>
+<title>Cupo bloqueado</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
- --bg:#08080f;--panel:#10101e;--panel2:#14142a;--line:#ffffff14;
- --text:#f4f4f8;--muted:#9a9ab0;--faint:#6d6d85;
- --amber:#fbbf24;--purple:#a78bfa;--green:#34d399;
+ --bg:#07070e;--panel:#10101e;--line:#ffffff14;
+ --text:#f5f5f9;--muted:#9c9cb2;--red:#f87171;--red2:#dc2626;
 }
-body{background:var(--bg);color:var(--text);font-family:Inter,sans-serif;min-height:100vh}
-.bg{position:fixed;inset:0;z-index:-2;background:
- radial-gradient(ellipse 60% 42% at 50% 0%,#7c3aed26,transparent 70%),
- radial-gradient(ellipse 44% 36% at 92% 100%,#1d4ed82b,transparent 70%),
- linear-gradient(180deg,#0a0a18,#08080f)}
-header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 28px;background:#08080fd9;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
-.logo{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.14em;font-size:15px}
-.logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(140deg,#8b5cf6,#2563eb);display:flex;align-items:center;justify-content:center;font-size:17px}
-.logo span{color:var(--purple)}
-.header-right{display:flex;align-items:center;gap:12px}
-.mode-tag{font-size:11px;font-weight:800;letter-spacing:.18em;color:var(--muted);border:1px solid var(--line);padding:8px 13px;border-radius:999px}
-.status-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #fbbf244d;background:#f59e0b12;color:#fde68a;padding:8px 14px;border-radius:999px;font-size:11px;font-weight:900;letter-spacing:.16em}
-.status-pill i{width:7px;height:7px;border-radius:50%;background:var(--amber);animation:blink 1.1s ease-in-out infinite alternate}
-@keyframes blink{to{opacity:.25}}
-main{max-width:1060px;margin:0 auto;padding:44px 22px 64px}
-.crumb{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--faint);margin-bottom:18px}
-.crumb b{color:var(--muted)}
-.layout{display:grid;grid-template-columns:1.55fr 1fr;gap:22px;align-items:start}
-.panel{background:linear-gradient(170deg,var(--panel2),var(--panel) 55%);border:1px solid var(--line);border-radius:22px;padding:34px;box-shadow:0 28px 70px #00000080;animation:rise .7s cubic-bezier(.2,1.25,.3,1)}
-.panel.delay{animation-delay:.12s}
-@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-.alert{display:flex;gap:16px;padding:18px;border-radius:16px;background:#f59e0b0d;border:1px solid #fbbf2433;margin-bottom:28px}
-.alert-icon{flex:none;width:44px;height:44px;border-radius:13px;background:#f59e0b17;border:1px solid #fbbf2440;display:flex;align-items:center;justify-content:center;font-size:21px}
-.alert h2{font-size:16.5px;font-weight:800;margin-bottom:5px}
-.alert p{color:#dcc9a3;font-size:14px;line-height:1.65}
-h1{font-size:clamp(28px,4.6vw,40px);font-weight:900;letter-spacing:-.025em;line-height:1.14}
-h1 span{color:var(--amber)}
-.lead{margin-top:13px;color:var(--muted);line-height:1.72;font-size:15px;max-width:580px}
-.lead b{color:var(--text)}
-.admin-card{margin-top:28px;display:flex;align-items:center;gap:18px;padding:22px;border-radius:18px;border:1px solid #a78bfa3d;background:linear-gradient(140deg,#a78bfa14,#2563eb0d)}
-.avatar{flex:none;width:66px;height:66px;border-radius:18px;background:linear-gradient(140deg,#8b5cf6,#2563eb);display:flex;align-items:center;justify-content:center;font-size:27px;font-weight:900;box-shadow:0 14px 34px #7c3aed45;position:relative}
-.avatar::after{content:"";position:absolute;right:-3px;bottom:-3px;width:17px;height:17px;border-radius:50%;background:var(--green);border:3px solid #10101e}
-.admin-info small{font-size:11px;font-weight:900;letter-spacing:.2em;color:var(--purple)}
-.admin-info h3{font-size:27px;font-weight:900;margin-top:3px}
-.admin-info p{color:var(--muted);font-size:13.5px;margin-top:4px;line-height:1.55}
-.note{margin-top:22px;padding:15px 17px;border-radius:15px;background:#ffffff05;border:1px solid var(--line);color:var(--muted);font-size:13.5px;line-height:1.65}
-.note b{color:var(--text)}
-.panel h4{font-size:12px;font-weight:900;letter-spacing:.22em;color:var(--faint);margin-bottom:20px}
-.info-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;font-size:14px}
-.info-row+.info-row{border-top:1px solid var(--line)}
-.info-row small{color:var(--muted);font-weight:600}
-.badge-state{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;padding:6px 11px;border-radius:999px}
-.badge-state.amber{background:#f59e0b17;color:#fde68a;border:1px solid #fbbf243d}
-.badge-state.gray{background:#ffffff0a;color:#b9b9cc;border:1px solid var(--line)}
-.badge-state.purple{background:#a78bfa17;color:#ddd6fe;border:1px solid #a78bfa3d}
-.divider{height:1px;background:var(--line);margin:26px 0}
-.timeline{display:flex;flex-direction:column}
-.t-item{display:flex;gap:15px;position:relative;padding-bottom:24px}
-.t-item:last-child{padding-bottom:0}
-.t-item::before{content:"";position:absolute;left:16px;top:36px;bottom:2px;width:2px;background:#ffffff14}
-.t-item:last-child::before{display:none}
-.t-dot{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid #ffffff22;background:#0d0d1d;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:var(--faint);z-index:1}
-.t-item.done .t-dot{border-color:var(--green);background:#052e22;color:#a7f3d0}
-.t-item.now .t-dot{border-color:var(--amber);background:#2b1d05;color:#fde68a;box-shadow:0 0 0 6px #fbbf2414}
-.t-item b{display:block;font-size:14.5px;padding-top:3px}
-.t-item p{color:var(--muted);font-size:13px;line-height:1.55;margin-top:3px}
-.t-item.now b{color:#fde68a}
-.t-item.pending{opacity:.55}
-.req{display:flex;gap:12px;padding:11px 0;font-size:14px;color:#d6d6e6;line-height:1.55}
-.req+.req{border-top:1px solid var(--line)}
-.req .check{flex:none;width:21px;height:21px;margin-top:1px;border-radius:7px;background:#a78bfa17;border:1px solid #a78bfa3d;color:#c4b5fd;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900}
-footer{max-width:1060px;margin:0 auto;padding:0 22px 34px;color:var(--faint);font-size:12.5px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-@media(max-width:860px){.layout{grid-template-columns:1fr}.panel{padding:28px 24px}header{padding:14px 18px}.mode-tag{display:none}}
+body{
+ background:var(--bg);color:var(--text);font-family:Inter,sans-serif;
+ min-height:100vh;display:flex;align-items:center;justify-content:center;
+ padding:26px;overflow:hidden;position:relative;
+}
+.bg{position:fixed;inset:0;z-index:-4;background:
+ radial-gradient(ellipse 62% 44% at 50% -6%,#dc26262e,transparent 70%),
+ radial-gradient(ellipse 46% 38% at 92% 104%,#7c3aed24,transparent 70%),
+ radial-gradient(ellipse 40% 34% at 4% 96%,#1d4ed822,transparent 70%),
+ linear-gradient(180deg,#0a0a18,#07070e 68%)}
+.grid{position:fixed;inset:0;z-index:-3;
+ background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);
+ background-size:48px 48px;
+ mask-image:radial-gradient(ellipse 72% 62% at 50% 46%,black,transparent 100%)}
+.glow{position:fixed;left:50%;top:46%;width:620px;height:620px;transform:translate(-50%,-50%);z-index:-2;border-radius:50%;
+ background:radial-gradient(circle,#ef44441c,transparent 64%);filter:blur(10px);
+ animation:breathe 4.5s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:translate(-50%,-50%) scale(1.14);opacity:.72}}
+#dust{position:fixed;inset:0;z-index:-1;pointer-events:none}
+
+.card-wrap{width:100%;max-width:600px;position:relative;animation:enter .9s cubic-bezier(.2,1.25,.3,1)}
+@keyframes enter{from{opacity:0;transform:translateY(36px) scale(.965)}to{opacity:1;transform:none}}
+.card-wrap::before{content:"";position:absolute;inset:-1px;border-radius:29px;padding:1px;z-index:0;
+ background:conic-gradient(from var(--a,0deg),#ffffff14,#f8717180,#ffffff14,#7c3aed66,#ffffff14);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+ -webkit-mask-composite:xor;mask-composite:exclude;
+ animation:borderSpin 7s linear infinite}
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes borderSpin{to{--a:360deg}}
+
+.card{
+ position:relative;z-index:1;text-align:center;overflow:hidden;
+ background:linear-gradient(168deg,#17172f 0%,#10101e 52%,#0b0b17 100%);
+ border-radius:28px;padding:54px 48px 50px;
+ box-shadow:0 40px 100px #000000b3,inset 0 1px 0 #ffffff14;
+}
+.card::before{content:"";position:absolute;top:0;left:14%;right:14%;height:2px;border-radius:99px;
+ background:linear-gradient(90deg,transparent,var(--red),transparent)}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(ellipse 70% 42% at 50% 0%,#ffffff0d,transparent 70%)}
+
+.lock-zone{position:relative;width:132px;height:132px;margin:0 auto}
+.ring{position:absolute;inset:0;border-radius:50%;border:1.5px dashed #f8717152;animation:spin 18s linear infinite}
+.ring2{position:absolute;inset:11px;border-radius:50%;border:1px solid #ffffff12}
+.pulse{position:absolute;inset:11px;border-radius:50%;border:1.5px solid #f8717166;animation:pulse 2.4s ease-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%{transform:scale(1);opacity:.85}100%{transform:scale(1.34);opacity:0}}
+.lock{
+ position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ width:88px;height:88px;border-radius:50%;
+ background:radial-gradient(circle at 50% 28%,#33121a,#180a10 74%);
+ border:1.5px solid #f8717159;
+ box-shadow:0 22px 48px #dc262633,inset 0 1px 0 #ffffff1f,inset 0 -16px 30px #00000066;
+ display:flex;align-items:center;justify-content:center;
+}
+.lock svg{animation:lockFloat 3s ease-in-out infinite}
+@keyframes lockFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+
+.status{
+ margin:30px auto 0;display:inline-flex;align-items:center;gap:9px;
+ padding:9px 16px;border-radius:999px;
+ background:#ef444412;border:1px solid #f8717145;color:#fecaca;
+ font-size:11px;font-weight:900;letter-spacing:.24em;text-indent:.08em;
+}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red);animation:blink 1.1s ease-in-out infinite alternate}
+@keyframes blink{to{opacity:.3}}
+
+h1{margin-top:24px;font-size:clamp(30px,6.4vw,43px);font-weight:900;line-height:1.16;letter-spacing:-.028em}
+h1 span{
+ background:linear-gradient(92deg,#fca5a5,#ef4444 55%,#f87171);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.divider{display:flex;align-items:center;justify-content:center;gap:14px;margin:26px auto 0;max-width:300px}
+.divider::before,.divider::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#ffffff2a)}
+.divider::after{background:linear-gradient(90deg,#ffffff2a,transparent)}
+.divider i{width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red)}
+p{margin:24px auto 0;color:var(--muted);line-height:1.75;font-size:16px;max-width:450px}
+p b{color:var(--text);font-weight:800}
+
+.reveal{opacity:0;transform:translateY(16px);animation:rise .75s cubic-bezier(.2,1.3,.3,1) forwards}
+.d1{animation-delay:.14s}.d2{animation-delay:.28s}.d3{animation-delay:.42s}.d4{animation-delay:.56s}
+@keyframes rise{to{opacity:1;transform:none}}
+
+@media(max-width:560px){
+ .card{padding:46px 28px 42px}
+ .lock-zone{width:118px;height:118px}
+ .lock{width:79px;height:79px}
+}
 </style>
 </head>
 <body>
 <div class="bg"></div>
+<div class="grid"></div>
+<div class="glow"></div>
+<canvas id="dust"></canvas>
 
-<header>
- <div class="logo"><div class="logo-mark">⬆</div>RANK<span>UP.</span></div>
- <div class="header-right">
-  <div class="mode-tag">MACE PVP</div>
-  <div class="status-pill"><i></i>PENDIENTE DE VERIFICACIÓN</div>
- </div>
-</header>
-
-<main>
- <div class="crumb">INICIO &nbsp;/&nbsp; <b>VERIFICACIÓN DE TIER</b></div>
-
- <div class="layout">
-  <section class="panel">
-   <div class="alert">
-    <div class="alert-icon">🛡️</div>
-    <div>
-     <h2>Verificación por administrador requerida</h2>
-     <p>Tu tier no se asigna por video enviado. Un administrador tiene que verificarlo directamente y grabar la verificación.</p>
-    </div>
+<div class="card-wrap">
+ <div class="card">
+  <div class="lock-zone reveal">
+   <div class="ring"></div>
+   <div class="ring2"></div>
+   <div class="pulse"></div>
+   <div class="lock">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+     <rect x="4.5" y="10.5" width="15" height="10" rx="2.6" stroke="#fca5a5" stroke-width="1.9"/>
+     <path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" stroke="#fca5a5" stroke-width="1.9" stroke-linecap="round"/>
+     <circle cx="12" cy="15" r="1.7" fill="#f87171"/>
+     <path d="M12 16.2v1.6" stroke="#f87171" stroke-width="1.9" stroke-linecap="round"/>
+    </svg>
    </div>
+  </div>
 
-   <h1>Un administrador tiene que<br><span>verificar y grabar</span> tu tier</h1>
-   <p class="lead">Para identificar tu tier, el administrador asignado debe verte jugar, <b>verificar tu nivel en persona</b> y <b>grabar la verificación</b> como evidencia. Hasta que eso pase, tu tier seguirá sin identificar.</p>
+  <div class="status reveal d1"><i></i>CUPO BLOQUEADO</div>
 
-   <div class="admin-card">
-    <div class="avatar">9</div>
-    <div class="admin-info">
-     <small>ADMINISTRADOR ASIGNADO</small>
-     <h3>9wds</h3>
-     <p>Consúltale directamente para coordinar tu verificación.</p>
-    </div>
-   </div>
+  <h1 class="reveal d2">Su cupo para testearse<br>ha sido <span>bloqueado</span></h1>
 
-   <div class="note">📌 Al consultarle, dile que vienes por tu <b>verificación de tier en Mace PvP</b> y coordina con él el momento para que te verifique y lo grabe.</div>
-  </section>
+  <div class="divider reveal d3"><i></i></div>
 
-  <aside>
-   <section class="panel delay">
-    <h4>ESTADO DE LA SOLICITUD</h4>
-    <div class="info-row"><small>Modo</small><b>Mace PvP</b></div>
-    <div class="info-row"><small>Administrador</small><span class="badge-state purple">🛡️ 9wds</span></div>
-    <div class="info-row"><small>Verificación</small><span class="badge-state amber">⏳ Pendiente</span></div>
-    <div class="info-row"><small>Grabación</small><span class="badge-state gray">Sin grabar</span></div>
-    <div class="info-row"><small>Tier</small><span class="badge-state gray">? Sin identificar</span></div>
-
-    <div class="divider"></div>
-    <h4>PROCESO</h4>
-    <div class="timeline">
-     <div class="t-item done">
-      <div class="t-dot">✓</div>
-      <div><b>Administrador asignado</b><p>Se te asignó a 9wds para tu verificación.</p></div>
-     </div>
-     <div class="t-item now">
-      <div class="t-dot">2</div>
-      <div><b>Consultar con 9wds</b><p>Habla con él y coordina tu verificación.</p></div>
-     </div>
-     <div class="t-item pending">
-      <div class="t-dot">3</div>
-      <div><b>Verificación y grabación</b><p>9wds verifica tu nivel y graba la evidencia.</p></div>
-     </div>
-     <div class="t-item pending">
-      <div class="t-dot">4</div>
-      <div><b>Tier identificado y registrado</b><p>Se asigna y registra tu tier oficial.</p></div>
-     </div>
-    </div>
-   </section>
-
-   <section class="panel delay" style="margin-top:22px">
-    <h4>ANTES DE LA VERIFICACIÓN</h4>
-    <div class="req"><div class="check">✓</div>Ten tu cuenta y tu kit de Mace PvP listos.</div>
-    <div class="req"><div class="check">✓</div>Coordina la hora directamente con 9wds.</div>
-    <div class="req"><div class="check">✓</div>La verificación será grabada por el administrador.</div>
-    <div class="req"><div class="check">✓</div>Sin verificación grabada no se asigna tier.</div>
-   </section>
-  </aside>
+  <p class="reveal d4">Consulte con su <b>administrador asignado</b> para reactivarlo.</p>
  </div>
-</main>
+</div>
 
-<footer>
- <span>RANKUP. · Sistema de verificación de tiers</span>
- <span>Mace PvP · Admin asignado: 9wds</span>
-</footer>
+<script>
+var cv=document.getElementById("dust"),ctx=cv.getContext("2d");
+var W,H,parts=[];
+function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight}
+addEventListener("resize",resize);resize();
+for(var i=0;i<85;i++){
+ parts.push({
+  x:Math.random(),y:Math.random(),
+  s:.8+Math.random()*2.1,
+  v:.00018+Math.random()*.00075,
+  o:.12+Math.random()*.5,
+  ph:Math.random()*6.28,
+  c:Math.random()<.55?"#f87171":(Math.random()<.5?"#a78bfa":"#ffffff")
+ });
+}
+var frame=0;
+function loop(){
+ frame++;
+ ctx.clearRect(0,0,W,H);
+ for(var i=0;i<parts.length;i++){
+  var p=parts[i];
+  p.y-=p.v;
+  if(p.y<-.02){p.y=1.02;p.x=Math.random()}
+  var tw=.55+.45*Math.sin(frame*.028+p.ph);
+  ctx.save();
+  ctx.globalAlpha=p.o*tw;
+  ctx.fillStyle=p.c;
+  ctx.beginPath();
+  ctx.arc(p.x*W+Math.sin(frame*.009+p.ph)*16,p.y*H,Math.max(0,p.s),0,6.28);
+  ctx.fill();
+  ctx.restore();
+ }
+ requestAnimationFrame(loop);
+}
+loop();
+</script>
 </body>
 </html>
